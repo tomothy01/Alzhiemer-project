@@ -61,15 +61,56 @@
         font-family: Arial, Helvetica, sans-serif;
     }
 
+    .forest {
+        text-decoration: none;
+        color: green;
+    }
+
+    details a {
+        text-decoration: none;
+        color: blue;
+    }
+
     summary {
         cursor: pointer;
         font-weight: bold;
     }
 
+    .but2 {
+        background-color: white;
+        font-size: 26px;
+        border: none;
+        border-radius: 5px;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        box-shadow: 3px 4px 8px black;
+        position: relative;
+        top: -20px;
+        right: 140px;
+    }
+
+    button a{
+        text-decoration: none;
+        font-size: 18px
+    }
+
+    button {
+        width: 70px;
+        height: 30px;
+        border-radius: 5px;
+        background-color: white;
+        position: relative;
+        left: 495px;
+        top: 15px
+    }
     </style>
 
 
 <body style="background-color: RGB(135,206,250);">
+    <button type="button">
+        <a href="landing page.html">Exit</a>
+    </button>
+
+
     <img src="images/panda.jpg" style="height: 300px; width: 250px; border-radius: 10px;
      box-shadow: 4px 5px 8px black; display: block; margin: auto; margin-top: 50px;">
 
@@ -89,8 +130,8 @@
 <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
 margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
     <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Residence</summary>
-    <p style=" position: relative; left: 10px;">Hamberly care homes, Templeton place</p>
-    <p style=" position: relative; left: 10px;">Address: Hurst Way, Nursling, Southmapton, SO16 0AZ</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Hamberly care homes, Templeton place</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Address: Hurst Way, Nursling, Southmapton, SO16 0AZ</p>
 </details>
 
 <br>
@@ -98,11 +139,11 @@ margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
 <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
 margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
     <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Care guidelines</summary>
-    <p style=" position: relative; left: 10px;">Mobility: walks indipendantly</p>
-    <p style=" position: relative; left: 10px;">Allergies: none</p>
-    <p style=" position: relative; left: 10px;">Cause of escape: distracted or <br> wants to go home</p>
-    <p style=" position: relative; left: 10px;">Care tips: speak softly and clearly </p>
-    <p style=" position: relative; left: 10px;">don't approach from behind</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Mobility: walks indipendantly</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Allergies: none</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Cause of escape: distracted or <br> wants to go home</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Care tips: speak softly and clearly </p>
+    <p style=" position: relative; left: 10px; top: 5px;">don't approach from behind</p>
 </details>
 
 
@@ -111,9 +152,9 @@ margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
 <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
 margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
     <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Contacts</summary>
-    <p style=" position: relative; left: 10px;">In event of personel being found,<br>use provided details below:</p>
-    <p style=" position: relative; left: 10px;">Care home staff: 1234567890</p>
-    <p style=" position: relative; left: 10px;">Emergency contacts: 999</p>
+    <p style=" position: relative; left: 10px; top: 5px;">In event of personel being found,<br>use provided details below:</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Care home staff: 1234567890</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Emergency contacts: 999</p>
 
     
 </details>
@@ -123,8 +164,21 @@ margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
 <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
 margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
     <summary style="position: relative; left: 10px; top: 5px; height: 30px">Additional notes</summary>
-    <p style=" position: relative; left: 10px;">Patient prone to escaping and is <br> commonly found near forests</p>
-    <p style=" position: relative; left: 10px;">if found, call care home, son or <br> EMS if niether are available</p>
+    <p style=" position: relative; left: 10px; top: 5px;">Patient prone to escaping and is <br> commonly found near forests</p>
+    <p style=" position: relative; left: 10px; top: 5px;">if found, call care home, son or <br> EMS if niether are available</p>
+</details>
+
+<br>
+
+<details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
+margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
+    <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Favorite location(s)</summary>
+    <p style=" position: relative; left: 10px; top: 5px;">New Forest:
+    <a class="forest" href="https://www.google.com/maps/place/New+Forest+National+Park/@50.7497803,-1.6480365,11.08z/data=!4m10!1m2!2m1!1snew+forest!3m6!1s0x487386cfa8ded667:0x9b56057a373c022a!8m2!3d50.8571497!4d-1.5939877!15sCgpuZXcgZm9yZXN0WgwiCm5ldyBmb3Jlc3SSAQ1uYXRpb25hbF9wYXJr4AEA!16zL20vMDJzMXdf?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D">Follow</a>
+</p>
+<p style=" position: relative; left: 10px; top: 5px;">Winchester City center:
+    <a class="city" href="https://www.google.com/maps/place/Winchester/@51.0641903,-1.3619912,13z/data=!3m1!4b1!4m6!3m5!1s0x487405528df97463:0x67a4865d66a8eda1!8m2!3d51.059771!4d-1.310142!16zL20vMGJ3dGo?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D">Follow</a>
+</p>
 </details>
 
 <br>
@@ -132,10 +186,12 @@ margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
 <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 300px;
 margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
     <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Next steps</summary>
-    <p style=" position: relative; left: 10px;">If found, call care home or son and explain situation.</p>
-    <p style=" position: relative; left: 10px;">If not available, call EMS and wait with patient until help arrives.</p>
+    <p style=" position: relative; left: 10px; top: 5px;">If found, call care home or son and explain situation.</p>
+    <p style=" position: relative; left: 10px; top: 5px;">If not available, call EMS and wait with patient until help arrives.</p>
 </details>
 
+<br>
+<br>
 
 </body>
 </html>
