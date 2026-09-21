@@ -1,198 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Lost but found</title>
+    <title>Lost but found - Edit Details</title>
+    <style>
+        body {
+            background-color: RGB(135, 206, 250);
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header-nav {
+            width: 320px;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 10px;
+        }
+
+        .profile-img {
+            height: 140px;
+            width: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: block;
+            margin: 10px auto 20px auto;
+            border: 4px solid white;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 320px;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 18px;
+            color: #111;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .card p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        details {
+            background-color: #ffffff;
+            width: 320px;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        summary {
+            font-size: 16px;
+            font-weight: bold;
+            color: #111;
+            padding: 16px 20px;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 18px;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        .details-content {
+            padding: 0 20px 16px 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .details-content p {
+            font-size: 14px;
+            color: #444;
+            margin: 10px 0;
+            line-height: 1.4;
+            display: block;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 6px 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+    </style>
 </head>
+<body>
 
-<style>
-    .info p {
-        font-size: 18px;
-        color: black;
-        font-family: Arial, Helvetica, sans-serif;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        width: 300px;
-    }
-
-    .info p {
-        position: relative;
-        left: 10px;
-        top: 20px;
-    }
-
-    details {
-        font-size: 18px;
-        font-family: Arial, Helvetica, sans-serif;
-    }
-
-    summary {
-        cursor: pointer;
-        font-weight: bold;
-    }
-
-    .info input {
-        box-sizing: border-box;
-        font-size: 15px;
-    }
-</style>
-
-
-<body style="background-color: RGB(135,206,250);">
-    <a href="landing page.html">
-        <img src="images/elephant.jpg" style="height: 40px; width: 40px; border-radius: 50px;
-    box-shadow: 4px 5px 8px black; position: relative; left: 280px;">
-    </a>
-    <img src="images/panda.jpg" style="height: 300px; width: 250px; border-radius: 10px;
-     box-shadow: 4px 5px 8px black; display: block; margin: auto; margin-top: 50px;">
-
+    <div class="header-nav">
+        <a href="landing page.html">
+            <img src="images/back2.png" alt="Home" style="height: 60px; width: 60px; border-radius: 50%;">
+        </a>
+    </div>
+    <img src="images/panda.jpg" alt="Panda Profile" 
+    style="height: 300px; width: 250px; border-radius: 10px; box-shadow: 4px 5px 8px black; object-fit: cover;">
     <br>
-    <div class="info" style="background-color:#e6f7f4;
-    height: 320px; width: 320px; border-radius: 10px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-        <p><u>Personal info</u></p>
-        <p>Name: <span id="name"> grandma</span></p>
-        <p>Age: <span id="age"> 94</span></p>
-        <p>Patient number: <span id="patientNumber"> 123</span></p>
-        <p>Condition: <span id="condition"> Alzheimer's</span></p>
-        <p>Language: <span id="language"> English / Vietnamese</span></p>
-        <br>
-        <div class="change" style="position: relative; left: 105px;">
-            <button id="editBtn" style="font-size: 18px">Edit</button>
-            <button id="saveBtn" style="font-size: 18px" disabled>Save</button>
+    <br>
+    <div class="card">
+        <h3>Personal info</h3>
+        <p><span>Name:</span> <span id="name">grandma</span></p>
+        <p><span>Age:</span> <span id="age">94</span></p>
+        <p><span>Patient number:</span> <span id="patientNumber">123</span></p>
+        <p><span>Condition:</span> <span id="condition">Alzheimer's</span></p>
+        <p><span>Language:</span> <span id="language">English / Vietnamese</span></p>
+        <div class="btn-container">
+            <button id="editBtn">Edit</button>
+            <button id="saveBtn" disabled>Save</button>
         </div>
+    </div>
 
-        <br>
-        <br>
-        <br>
-        <br>
-
-
-        <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 320px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-            <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Residence</summary>
-            <p style="position: relative; top: 5px;">Residence:</p>
-            <p style="position: relative; top: -5px;"><span id="home">Hamberly care homes, Templeton place</span></p>
-            <p style="position: relative; top: 5px;">Address:</p>
-            <p style="position: relative; top: -5px;"><span id="residence">Hurst Way, Nursling, Southmapton, SO16 0AZ</span></p>
-            <br>
-            <div class="change" style="position: relative; left: 105px;">
-                <button id="editBtn" style="font-size: 18px">Edit</button>
-                <button id="saveBtn" style="font-size: 18px" disabled>Save</button>
+    <details class="card" style="padding: 0;">
+        <summary>Residence</summary>
+        <div class="details-content">
+            <p><strong>Residence:</strong></p>
+            <p><span id="home">Hamberly care homes, Templeton place</span></p>
+            <p><strong>Address:</strong></p>
+            <p><span id="residence">Hurst Way, Nursling, Southampton, SO16 0AZ</span></p>
+            <div class="btn-container" style="margin-bottom: 15px;">
+                <button id="editResBtn">Edit</button>
+                <button id="saveResBtn" disabled>Save</button>
             </div>
-        </details>
+        </div>
+    </details>
 
+    <details class="card" style="padding: 0;">
+        <summary>Contacts</summary>
+        <div class="details-content">
+            <p><strong>Name:</strong> Colleen (Care home staff)</p>
+            <p><strong>Phone:</strong> 1234567890</p>
+            <p><strong>Name:</strong> Sam (Son)</p>
+            <p><strong>Phone:</strong> 1234567890</p>
+        </div>
+    </details>
 
+    <details class="card" style="padding: 0;">
+        <summary>Notes</summary>
+        <div class="details-content">
+            <p><strong>Mobility:</strong> walks independently</p>
+            <p><strong>Allergies:</strong> none</p>
+            <p><strong>Cause of escape:</strong> distracted or wants to go home</p>
+            <p><strong>Care tips:</strong> speak softly and clearly, don't approach from behind</p>
+        </div>
+    </details>
 
+    <details class="card" style="padding: 0;">
+        <summary>Additional notes</summary>
+        <div class="details-content">
+            <p>Patient prone to escaping and is commonly found near forests.</p>
+            <p>If found, call care home, son, or EMS if neither are available.</p>
+        </div>
+    </details>
 
+    <details class="card" style="padding: 0;">
+        <summary>Next steps</summary>
+        <div class="details-content">
+            <p>If found, call care home or son and explain situation.</p>
+            <p>If not available, call EMS and wait with patient until help arrives.</p>
+        </div>
+    </details>
 
+    <script>
+        // Personal info editing logic
+        const fields = ["name", "age", "patientNumber", "condition", "language"];
+        const editBtn = document.getElementById("editBtn");
+        const saveBtn = document.getElementById("saveBtn");
 
-
-
-        <br>
-
-        <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 320px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-            <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Contacts</summary>
-            <p style=" position: relative; left: 10px;">Name: Colleen</p>
-            <p style=" position: relative; left: 10px;">Relation: Care home staff</p>
-            <p style=" position: relative; left: 10px;">Phone: 1234567890</p>
-            <br>
-            <p style=" position: relative; left: 10px;">Name: Sam</p>
-            <p style=" position: relative; left: 10px;">Relation: Son</p>
-            <p style=" position: relative; left: 10px;">Phone: 1234567890</p>
-            <br>
-            <div class="change" style="position: relative; top: 10px; left: 90px;">
-                <button style="font-size: 18px">Edit</button>
-                <button style="font-size: 18px">Save</button>
-        </details>
-
-        <br>
-
-        <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 320px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-            <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Notes</summary>
-            <p style=" position: relative; left: 10px;">Mobility: walks indipendantly</p>
-            <p style=" position: relative; left: 10px;">Allergies: none</p>
-            <p style=" position: relative; left: 10px;">Cause of escape: distracted or <br> wants to go home</p>
-            <p style=" position: relative; left: 10px;">Care tips: speak softly and clearly </p>
-            <p style=" position: relative; left: 10px;">don't approach from behind</p>
-            <br>
-            <div class="change" style="position: relative; top: 10px; left: 90px;">
-                <button style="font-size: 18px">Edit</button>
-                <button style="font-size: 18px">Save</button>
-        </details>
-
-        <br>
-
-        <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 320px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-            <summary style="position: relative; left: 10px; top: 5px; height: 30px">Additional notes</summary>
-            <p style=" position: relative; left: 10px;">Patient prone to escaping and is <br> commonly found
-                near forests</p>
-            <p style=" position: relative; left: 10px;">if found, call care home, son or <br> EMS if niether are
-                available</p>
-            <br>
-            <div class="change" style="position: relative; left: 90px;">
-                <button style="font-size: 18px">Edit</button>
-                <button style="font-size: 18px">Save</button>
-        </details>
-
-        <br>
-
-        <details style="background-color: #e6f7f4; overflow: hidden; border-radius: 10px; width: 320px;
-    margin: auto; margin-top: 10px; box-shadow: 4px 5px 8px black;">
-            <summary style="position: relative; left: 10px; top: 5px; height: 30px;">Next steps</summary>
-            <p style=" position: relative; left: 10px;">If found, call care home or son and explain situation.
-            </p>
-            <p style=" position: relative; left: 10px;">If not available, call EMS and wait with patient until
-                help arrives.</p>
-            <br>
-            <div class="change" style="position: relative; top: 10px; left: 90px;">
-                <button style="font-size: 18px">Edit</button>
-                <button style="font-size: 18px">Save</button>
-        </details>
-
-
-
-        <script>
-            const fields = ["name", "age", "language", "patientNumber", "condition", "residence", "home"];
-            const editBtn = document.getElementById("editBtn");
-            const saveBtn = document.getElementById("saveBtn");
-
-            editBtn.addEventListener("click", () => {
-                fields.forEach(field => {
-                    const span = document.getElementById(field);
+        editBtn.addEventListener("click", () => {
+            fields.forEach(field => {
+                const span = document.getElementById(field);
+                if (span) {
                     const value = span.textContent;
                     const input = document.createElement("input");
                     input.type = "text";
                     input.value = value;
                     input.id = field + "input";
-                    input.style.width = "90%";
                     span.replaceWith(input);
-                });
-                editBtn.disabled = true;
-                saveBtn.disabled = false;
+                }
             });
+            editBtn.disabled = true;
+            saveBtn.disabled = false;
+        });
 
-            saveBtn.addEventListener("click", () => {
-                fields.forEach(field => {
-                    const input = document.getElementById(field + "input");
+        saveBtn.addEventListener("click", () => {
+            fields.forEach(field => {
+                const input = document.getElementById(field + "input");
+                if (input) {
                     const span = document.createElement("span");
                     span.id = field;
                     span.textContent = input.value;
                     input.replaceWith(span);
-                });
-                editBtn.disabled = false;
-                saveBtn.disabled = true;
+                }
             });
-        </script>
+            editBtn.disabled = false;
+            saveBtn.disabled = true;
+        });
 
+        // Residence editing logic
+        const resFields = ["home", "residence"];
+        const editResBtn = document.getElementById("editResBtn");
+        const saveResBtn = document.getElementById("saveResBtn");
 
+        editResBtn.addEventListener("click", () => {
+            resFields.forEach(field => {
+                const span = document.getElementById(field);
+                if (span) {
+                    const value = span.textContent;
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.value = value;
+                    input.id = field + "input";
+                    span.replaceWith(input);
+                }
+            });
+            editResBtn.disabled = true;
+            saveResBtn.disabled = false;
+        });
+
+        saveResBtn.addEventListener("click", () => {
+            resFields.forEach(field => {
+                const input = document.getElementById(field + "input");
+                if (input) {
+                    const span = document.createElement("span");
+                    span.id = field;
+                    span.textContent = input.value;
+                    input.replaceWith(span);
+                }
+            });
+            editResBtn.disabled = false;
+            saveResBtn.disabled = true;
+        });
+    </script>
 </body>
-
 </html>
