@@ -16,7 +16,7 @@
 <body class="min-h-screen flex flex-col items-center justify-start p-4 sm:p-6 pb-12">
 
     <div class="mt-6 mb-6 flex flex-col items-center">
-        <img src="images/panda.jpg" alt="Panda Profile" 
+        <img id="landingProfilePhoto" src="images/panda.jpg" alt="Panda Profile" 
              style="height: 300px; width: 250px; border-radius: 10px; box-shadow: 4px 5px 8px black; object-fit: cover;">
     </div>
 
@@ -66,6 +66,19 @@
             Verified access only
         </a>
     </div>
+
+    <script>
+        const PHOTO_STORAGE_KEY = "lostButFoundProfilePhoto";
+        const DEFAULT_PHOTO = "images/panda.jpg";
+        const landingPhoto = document.getElementById("landingProfilePhoto");
+        const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+
+        if (landingPhoto && savedPhoto) {
+            landingPhoto.src = savedPhoto;
+        } else if (landingPhoto) {
+            landingPhoto.src = DEFAULT_PHOTO;
+        }
+    </script>
 
 </body>
 </html>

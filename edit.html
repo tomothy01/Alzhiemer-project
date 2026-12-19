@@ -23,15 +23,28 @@
             margin-bottom: 10px;
         }
 
-        .profile-img {
-            height: 140px;
-            width: 140px;
-            border-radius: 50%;
+        .photo-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-photo-custom {
+            height: 300px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 4px 5px 8px black;
             object-fit: cover;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             display: block;
-            margin: 10px auto 20px auto;
-            border: 4px solid white;
+        }
+
+        .photo-controls {
+            margin-top: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
         }
 
         .card {
@@ -155,10 +168,15 @@
             <img src="images/back2.png" alt="Home" style="height: 60px; width: 60px; border-radius: 50%;">
         </a>
     </div>
-    <img src="images/panda.jpg" alt="Panda Profile" 
-    style="height: 300px; width: 250px; border-radius: 10px; box-shadow: 4px 5px 8px black; object-fit: cover;">
-    <br>
-    <br>
+
+    <div class="photo-wrapper">
+        <img id="profilePhoto" src="images/panda.jpg" alt="Panda Profile" class="profile-photo-custom">
+        <div class="photo-controls">
+            <input type="file" id="photoInput" accept="image/*">
+            <button type="button" id="resetPhotoBtn">Reset Photo</button>
+        </div>
+    </div>
+
     <div class="card">
         <h3>Personal info</h3>
         <p><span>Name:</span> <span id="name">grandma</span></p>
@@ -223,6 +241,42 @@
     </details>
 
     <script>
+        const PHOTO_STORAGE_KEY = "lostButFoundProfilePhoto";
+        const DEFAULT_PHOTO = "images/panda.jpg";
+
+        // Profile picture editing & persistence
+        const profilePhoto = document.getElementById("profilePhoto");
+        const photoInput = document.getElementById("photoInput");
+        const resetPhotoBtn = document.getElementById("resetPhotoBtn");
+
+        const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+        if (savedPhoto && profilePhoto) {
+            profilePhoto.src = savedPhoto;
+        }
+
+        photoInput.addEventListener("change", (event) => {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = reader.result;
+                profilePhoto.src = dataUrl;
+                try {
+                    localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    alert("That image file is too large for browser storage. Try a smaller image.");
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        resetPhotoBtn.addEventListener("click", () => {
+            localStorage.removeItem(PHOTO_STORAGE_KEY);
+            profilePhoto.src = DEFAULT_PHOTO;
+            photoInput.value = "";
+        });
+
         // Personal info editing logic
         const fields = ["name", "age", "patientNumber", "condition", "language"];
         const editBtn = document.getElementById("editBtn");
