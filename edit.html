@@ -19,7 +19,7 @@
         .header-nav {
             width: 320px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: flex-start;
             margin-bottom: 10px;
         }
 
@@ -172,8 +172,8 @@
     <div class="photo-wrapper">
         <img id="profilePhoto" src="images/panda.jpg" alt="Panda Profile" class="profile-photo-custom">
         <div class="photo-controls">
-            <input type="file" id="photoInput" accept="image/*">
-            <button type="button" id="resetPhotoBtn">Reset Photo</button>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+            <button type="button" id="resetProfileBtn">Reset profile picture</button>
         </div>
     </div>
 
@@ -247,12 +247,17 @@
         // Profile picture editing & persistence
         const profilePhoto = document.getElementById("profilePhoto");
         const photoInput = document.getElementById("photoInput");
-        const resetPhotoBtn = document.getElementById("resetPhotoBtn");
+        const resetProfileBtn = document.getElementById("resetProfileBtn");
 
         const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
         if (savedPhoto && profilePhoto) {
             profilePhoto.src = savedPhoto;
         }
+
+        resetProfileBtn.addEventListener("click", () => {
+            photoInput.value = "";
+            photoInput.click();
+        });
 
         photoInput.addEventListener("change", (event) => {
             const file = event.target.files && event.target.files[0];
@@ -269,12 +274,6 @@
                 }
             };
             reader.readAsDataURL(file);
-        });
-
-        resetPhotoBtn.addEventListener("click", () => {
-            localStorage.removeItem(PHOTO_STORAGE_KEY);
-            profilePhoto.src = DEFAULT_PHOTO;
-            photoInput.value = "";
         });
 
         // Personal info editing logic
