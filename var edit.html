@@ -69,17 +69,26 @@
             color: white;
             text-align: center;
             padding: 14px 0;
+            border: none;
             border-radius: 12px;
             text-decoration: none;
             font-size: 16px;
             font-weight: bold;
             box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
             box-sizing: border-box;
+            cursor: pointer;
             transition: background-color 0.2s;
         }
 
         .btn-enter:hover {
             background-color: #0056b3;
+        }
+
+        .error-msg {
+            color: #c62828;
+            font-size: 14px;
+            margin: 12px 0 0;
+            display: none;
         }
     </style>
 </head>
@@ -87,12 +96,36 @@
 
     <div class="card">
         <h2>Password Required!</h2>
-        <div class="input-group">
-            <label for="password-input">Enter password to change details</label>
-            <input type="password" id="password-input" placeholder="Password">
-        </div>
-        <a href="edit.html" class="btn-enter">Enter</a>
+        <form id="password-form">
+            <div class="input-group">
+                <label for="password-input">Enter password to change details</label>
+                <input type="password" id="password-input" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn-enter">Enter</button>
+            <p id="error-msg" class="error-msg">Incorrect password. Please try again.</p>
+        </form>
     </div>
+
+    <script>
+        const CORRECT_PASSWORD = "12345"; // Change this to your password
+
+        const form = document.getElementById("password-form");
+        const input = document.getElementById("password-input");
+        const errorMsg = document.getElementById("error-msg");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (input.value === CORRECT_PASSWORD) {
+                errorMsg.style.display = "none";
+                window.location.href = "edit.html";
+            } else {
+                errorMsg.style.display = "block";
+                input.value = "";
+                input.focus();
+            }
+        });
+    </script>
 
 </body>
 </html>
